@@ -1,19 +1,16 @@
 {
-  "name": "portfolio-blog-site",
-  "description": "Next.js + Sanity: A Powerful Website Starter with Real-time Visual Editing",
+  "name": "genrey-blog-site",
+  "description": "Things that I do",
   "scripts": {
     "dev": "npm-run-all --parallel dev:*",
-    "dev:next": "npm run dev --workspace=nextjs-app",
+    "dev:next": "npm run dev --workspace=app",
     "dev:studio": "npm run dev --workspace=studio",
     "import-sample-data": "cd studio && sanity dataset import sample-data.tar.gz --replace"
   },
   "keywords": [
-    "Sanity",
-    "Next.js",
-    "Headless CMS",
-    "Visual Editing",
-    "Live Content API (LCAPI)",
-    "Real-time"
+    "Genrey O. Cristobal",
+    "Software Developer in the Philippines",
+    "Fullstack Engineer"
   ],
   "bugs": {
     "url": "https://github.com/sanity-io/sanity-template-nextjs-clean/issues"
@@ -21,7 +18,7 @@
   "homepage": "https://github.com/sanity-io/sanity-template-nextjs-clean#readme",
   "workspaces": [
     "studio",
-    "nextjs-app"
+    "app"
   ],
   "devDependencies": {
     "@types/babel__traverse": "^7.28.0",

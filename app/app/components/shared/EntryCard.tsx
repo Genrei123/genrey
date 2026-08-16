@@ -15,14 +15,21 @@ interface EntryCardProps {
   date?: string;
   coverImage?: any;
   images?: any[];
+  hoverGif?: any;
 }
 
 /**
  * Shared card for the Posts and Projects grids. The whole card is a single
  * click target, it lifts/enlarges on hover, and — if the entry has more than
  * one image — it cycles through a preview slideshow of them while hovered.
+ * If a hoverGif is set, it plays over the cover image while hovered instead.
  */
-export default function EntryCard({ href, title, date, coverImage, images }: EntryCardProps) {
+export default function EntryCard({ href, title, date, coverImage, images, hoverGif }: EntryCardProps) {
+  // Sanity's image API detects animated GIFs and serves them unprocessed so
+  // the animation survives — no width/height/crop params requested here.
+  const gifSrc = hoverGif?.asset ? urlForImage(hoverGif)?.url() : null;
+  const [isHovered, setIsHovered] = useState(false);
+
   const seenRefs = new Set<string>();
   const gallery = [
     ...(coverImage?.asset ? [coverImage] : []),
@@ -60,6 +67,7 @@ export default function EntryCard({ href, title, date, coverImage, images }: Ent
   const handleMouseLeave = () => {
     stopCycling();
     setIndex(0);
+    setIsHovered(false);
   };
 
   useEffect(() => stopCycling, []);
@@ -67,7 +75,10 @@ export default function EntryCard({ href, title, date, coverImage, images }: Ent
   return (
     <Link
       href={href}
-      onMouseEnter={startCycling}
+      onMouseEnter={() => {
+        startCycling();
+        setIsHovered(true);
+      }}
       onMouseLeave={handleMouseLeave}
       className="group relative flex flex-col rounded-lg border border-gray-700 bg-gray-800 shadow-sm overflow-hidden h-full transition-all duration-300 ease-out hover:z-10 hover:-translate-y-1 hover:scale-[1.03] hover:border-cyan-400 hover:shadow-xl hover:shadow-cyan-900/20"
     >
@@ -90,6 +101,17 @@ export default function EntryCard({ href, title, date, coverImage, images }: Ent
               />
             );
           })}
+
+          {gifSrc && (
+            // eslint-disable-next-line @next/next/no-img-element -- next/image would re-encode the GIF and strip its animation
+            <img
+              src={gifSrc}
+              alt={hoverGif.alt || title || "Preview animation"}
+              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
+                isHovered ? "opacity-100" : "opacity-0"
+              }`}
+            />
+          )}
 
           {gallery.length > 1 && (
             <div className="absolute bottom-2 right-2 z-10 flex gap-1">

@@ -109,6 +109,16 @@ export const project = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: 'hoverGif',
+      title: 'Hover GIF',
+      description:
+        'Optional animated GIF that plays in place of the cover image when it is hovered on the projects showcase page.',
+      type: 'image',
+      options: {
+        accept: 'image/gif',
+      },
+    }),
+    defineField({
       name: 'images',
       title: 'Project Images',
       type: 'array',

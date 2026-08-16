@@ -22,6 +22,7 @@ const projectFields = /* groq */ `
   "slug": slug.current,
   excerpt,
   coverImage,
+  hoverGif,
   images,
   icon,
   externalLinkLabel,

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -207,6 +207,163 @@ function ShowcaseStack({ project }: { project: any }) {
   );
 }
 
+/**
+ * Section background: the hover GIF if the project has one, otherwise an
+ * auto-advancing slideshow of the same cover/extra images shown in the tile
+ * stack. Either way it's invisible at rest and only fades in on hover.
+ * Purely presentational — hover is tracked by the section that owns this.
+ */
+function ShowcaseBackground({
+  gifUrl,
+  tiles,
+  slideIndex,
+}: {
+  gifUrl: string | null;
+  tiles: any[];
+  slideIndex: number;
+}) {
+  if (gifUrl) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element -- next/image would re-encode the GIF and strip its animation
+      <img
+        src={gifUrl}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover/bg:opacity-100"
+      />
+    );
+  }
+
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+      {tiles.map((tile: any, i: number) => {
+        const src = urlForImage(tile)?.width(1600).quality(80).url();
+        if (!src) return null;
+
+        return (
+          <Image
+            key={tile.asset?._ref ?? i}
+            src={src}
+            alt=""
+            fill
+            sizes="100vw"
+            className={`object-cover opacity-0 transition-opacity duration-500 ${
+              i === slideIndex ? "group-hover/bg:opacity-100" : ""
+            }`}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
+function ShowcaseSection({ project, bg, nextBg }: { project: any; bg: string; nextBg: string }) {
+  const detailHref = `/projects/${project.slug}`;
+  const eyebrow = formatEyebrow(project.date);
+  // No width/height/crop params so Sanity serves the GIF unprocessed and it keeps animating.
+  const gifUrl = project.hoverGif?.asset ? urlForImage(project.hoverGif)?.url() ?? null : null;
+  const tiles = gifUrl ? [] : projectTiles(project);
+
+  const [slideIndex, setSlideIndex] = useState(0);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const startSlideshow = () => {
+    if (tiles.length <= 1 || intervalRef.current) return;
+    intervalRef.current = setInterval(() => {
+      setSlideIndex((i) => (i + 1) % tiles.length);
+    }, 1800);
+  };
+
+  const stopSlideshow = () => {
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    }
+    setSlideIndex(0);
+  };
+
+  useEffect(() => stopSlideshow, []);
+
+  return (
+    <section
+      className="group/bg relative overflow-hidden py-20 pb-32 sm:py-28 sm:pb-40"
+      style={{ backgroundColor: bg }}
+      onMouseEnter={startSlideshow}
+      onMouseLeave={stopSlideshow}
+    >
+      <ShowcaseBackground gifUrl={gifUrl} tiles={tiles} slideIndex={slideIndex} />
+
+      <div className="container relative z-10 mx-auto grid items-center gap-12 px-4 lg:grid-cols-2 lg:gap-16">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.5 }}
+        >
+          {eyebrow && (
+            <p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">{eyebrow}</p>
+          )}
+          <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
+            <Link href={detailHref} className="transition-colors hover:text-cyan-300">
+              {project.title}
+            </Link>
+          </h2>
+          {project.excerpt && (
+            <p className="mt-4 text-base leading-relaxed text-gray-300 sm:text-lg">
+              {truncateDescription(project.excerpt)}
+            </p>
+          )}
+
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link
+              href={detailHref}
+              className="inline-flex items-center gap-1.5 font-semibold text-cyan-300 transition-colors hover:text-cyan-200"
+            >
+              Read more
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-4 w-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M14 5l7 7m0 0l-7 7m7-7H3"
+                />
+              </svg>
+            </Link>
+
+            {project.externalLinkUrl && (
+              <a
+                href={project.externalLinkUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="inline-flex items-center gap-1.5 rounded-full border border-gray-600 px-4 py-2 text-sm font-semibold text-gray-200 transition-colors hover:border-cyan-400 hover:text-cyan-300"
+              >
+                {project.externalLinkLabel || "Visit"}
+              </a>
+            )}
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+        >
+          <ShowcaseStack project={project} />
+        </motion.div>
+      </div>
+
+      <Wave color={nextBg} />
+    </section>
+  );
+}
+
 export default function ProjectsShowcase({ projects }: { projects: any[] }) {
   if (!projects.length) {
     return (
@@ -218,88 +375,14 @@ export default function ProjectsShowcase({ projects }: { projects: any[] }) {
 
   return (
     <>
-      {projects.map((project, index) => {
-        const bg = PALETTE[index % PALETTE.length];
-        const nextBg = projects[index + 1] ? PALETTE[(index + 1) % PALETTE.length] : FOOTER_BG;
-        const detailHref = `/projects/${project.slug}`;
-        const eyebrow = formatEyebrow(project.date);
-
-        return (
-          <section
-            key={project._id}
-            className="relative overflow-hidden py-20 pb-32 sm:py-28 sm:pb-40"
-            style={{ backgroundColor: bg }}
-          >
-            <div className="container relative z-10 mx-auto grid items-center gap-12 px-4 lg:grid-cols-2 lg:gap-16">
-              <motion.div
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.5 }}
-              >
-                {eyebrow && (
-                  <p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">{eyebrow}</p>
-                )}
-                <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
-                  <Link href={detailHref} className="transition-colors hover:text-cyan-300">
-                    {project.title}
-                  </Link>
-                </h2>
-                {project.excerpt && (
-                  <p className="mt-4 text-base leading-relaxed text-gray-300 sm:text-lg">
-                    {truncateDescription(project.excerpt)}
-                  </p>
-                )}
-
-                <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-                  <Link
-                    href={detailHref}
-                    className="inline-flex items-center gap-1.5 font-semibold text-cyan-300 transition-colors hover:text-cyan-200"
-                  >
-                    Read more
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      className="h-4 w-4"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M14 5l7 7m0 0l-7 7m7-7H3"
-                      />
-                    </svg>
-                  </Link>
-
-                  {project.externalLinkUrl && (
-                    <a
-                      href={project.externalLinkUrl}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-gray-600 px-4 py-2 text-sm font-semibold text-gray-200 transition-colors hover:border-cyan-400 hover:text-cyan-300"
-                    >
-                      {project.externalLinkLabel || "Visit"}
-                    </a>
-                  )}
-                </div>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-              >
-                <ShowcaseStack project={project} />
-              </motion.div>
-            </div>
-
-            <Wave color={nextBg} />
-          </section>
-        );
-      })}
+      {projects.map((project, index) => (
+        <ShowcaseSection
+          key={project._id}
+          project={project}
+          bg={PALETTE[index % PALETTE.length]}
+          nextBg={projects[index + 1] ? PALETTE[(index + 1) % PALETTE.length] : FOOTER_BG}
+        />
+      ))}
     </>
   );
 }

@@ -22,6 +22,7 @@ export function ProjectViewer({ data }: { data: any[] }) {
             date={project.date}
             coverImage={project.coverImage}
             images={project.images}
+            hoverGif={project.hoverGif}
           />
         ))}
       </div>

@@ -21,45 +21,45 @@ export type AboutTimelineItem = {
   _key?: string;
   date: string;
   title: string;
-  impact?: string;
-  outcomes?: string[];
+  impact?: string | null;
+  outcomes?: string[] | null;
   image?: {
     src?: string;
     asset?: {
       _ref?: string;
-    };
-    alt?: string;
-  };
+    } | null;
+    alt?: string | null;
+  } | null;
   link?: SanityLink | null;
 };
 
 export type AboutContent = {
-  eyebrow?: string;
+  eyebrow?: string | null;
   heading?: string;
-  description?: string;
+  description?: string | null;
   primaryAction?: {
-    label?: string;
+    label?: string | null;
     link?: SanityLink | null;
   } | null;
   secondaryAction?: {
-    label?: string;
+    label?: string | null;
     link?: SanityLink | null;
   } | null;
   socialLinks?: Array<{
     label?: string;
     link?: SanityLink | null;
-  }>;
+  }> | null;
   contactCta?: {
-    eyebrow?: string;
+    eyebrow?: string | null;
     heading?: string;
-    text?: string;
-    primaryButtonText?: string;
+    text?: string | null;
+    primaryButtonText?: string | null;
     primaryLink?: SanityLink | null;
-    secondaryButtonText?: string;
+    secondaryButtonText?: string | null;
     secondaryLink?: SanityLink | null;
   } | null;
-  timelineTitle?: string;
-  timelineItems?: AboutTimelineItem[];
+  timelineTitle?: string | null;
+  timelineItems?: AboutTimelineItem[] | null;
 };
 
 

@@ -8,30 +8,30 @@ type TestimonyImage = {
   _type?: string;
   asset?: {
     _ref?: string;
-  };
-  alt?: string;
+  } | null;
+  alt?: string | null;
 };
 
 type TestimonyIcon = {
   _type?: string;
   asset?: {
     _ref?: string;
-  };
-  alt?: string;
+  } | null;
+  alt?: string | null;
 };
 
 export type TestimonyItem = {
   _key?: string;
   title: string;
-  subtitle?: string;
-  subtitleIcon?: TestimonyIcon;
-  description?: string;
-  images?: TestimonyImage[];
+  subtitle?: string | null;
+  subtitleIcon?: TestimonyIcon | null;
+  description?: string | null;
+  images?: TestimonyImage[] | null;
 };
 
 export type TestimoniesContent = {
-  sectionTitle?: string;
-  items?: TestimonyItem[];
+  sectionTitle?: string | null;
+  items?: TestimonyItem[] | null;
 };
 
 type DocumentItem = {
@@ -168,14 +168,14 @@ export function DocumentCarousel({ data }: { data?: TestimoniesContent | null })
 
           return {
             title: item.title,
-            subtitle: item.subtitle,
+            subtitle: item.subtitle ?? undefined,
             subtitleIcon: subtitleIconSrc
               ? {
                   src: subtitleIconSrc,
                   alt: item.subtitleIcon?.alt || `${item.title} subtitle icon`,
                 }
               : undefined,
-            description: item.description,
+            description: item.description ?? undefined,
             images: cmsImages.length > 0 ? cmsImages : [{ src: "/logo.jpg", alt: `${item.title} preview` }],
           };
         })

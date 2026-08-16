@@ -3,22 +3,10 @@
 import { motion } from "framer-motion";
 import { Image } from "next-sanity/image";
 import Link from "next/link";
+import type { AllExperienceQueryResult } from "@/sanity.types";
 
 interface ExperienceProps {
-  experiences: {
-    role: string;
-    company: string;
-    duration: string;
-    description: string;
-    icon: {
-      asset: {
-        _type: string;
-        _ref: string;
-      };
-    };
-    responsibilities?: string[];
-    link?: string;
-  }[];
+  experiences: AllExperienceQueryResult;
 }
 
 /* Build a valid Sanity CDN URL from an asset _ref
@@ -61,13 +49,15 @@ export const ExperienceViewer = (props: ExperienceProps) => {
           >
             <div className="flex flex-col mb-4">
               <div className="flex items-center gap-4 mb-2">
-                <Image
-                  src={sanityImageUrl(exp.icon.asset._ref)}
-                  alt={exp.company}
-                  width={40}
-                  height={40}
-                  className="w-10 h-10 object-cover rounded-full flex-shrink-0"
-                />
+                {exp.icon?.asset?._ref && (
+                  <Image
+                    src={sanityImageUrl(exp.icon.asset._ref)}
+                    alt={exp.company}
+                    width={40}
+                    height={40}
+                    className="w-10 h-10 object-cover rounded-full flex-shrink-0"
+                  />
+                )}
                 <h3 className="text-xl font-semibold text-cyan-400 leading-tight flex-1">
                   {exp.company}
                 </h3>

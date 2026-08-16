@@ -85,7 +85,7 @@ const Header = ({
             <div className="text-cyan-400 font-bold text-xl tracking-wide">
               Genrey
             </div>
-            <ul className="hidden items-center lg:md:flex space-x-2">
+            <ul className="hidden items-center md:flex space-x-2">
               {sections.map((section) => (
                 <li key={section.id} className="relative md:text-cyan-400">
                   <button
@@ -146,7 +146,7 @@ const Header = ({
             Genrey
           </motion.div>
           
-          <ul className="hidden lg:md:flex space-x-2">
+          <ul className="hidden md:flex space-x-2">
             {activeSection !== "gallery" && sections.map((section) => (
               <motion.li
                 key={section.id}

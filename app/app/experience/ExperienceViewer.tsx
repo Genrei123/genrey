@@ -25,14 +25,14 @@ export const ExperienceViewer = (props: ExperienceProps) => {
   const { experiences } = props;
 
   return (
-    <div className="flex gap-4 mx-0 w-full carousel rounded-box overflow-clip">
+    <div className="flex gap-4 mx-0 w-full carousel rounded-box">
       {experiences.map((exp, index) => {
         const isPresent = PRESENT_PATTERN.test(exp.duration);
 
         return (
           <motion.div
             key={`exp-${exp.company}`}
-            className={`p-6 bg-gray-800/50 rounded-lg shadow-md border flex flex-col h-[600px] w-[1000px] ${
+            className={`p-6 bg-gray-800/50 rounded-lg shadow-md border flex flex-col w-[85vw] h-auto min-h-[420px] sm:w-[520px] sm:min-h-[480px] md:w-[700px] lg:h-[600px] lg:w-[1000px] ${
               isPresent
                 ? "border-cyan-400 shadow-[0_0_20px_-4px_rgba(34,211,238,0.35)]"
                 : "border-gray-700/50"

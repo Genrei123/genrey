@@ -1225,6 +1225,19 @@ export type AllTechStackQueryResult = Array<{
     crop: SanityImageCrop | null;
   };
 }>;
+// Variable: chatProjectListQuery
+// Query: *[_type == "project" && defined(slug.current)] | order(date desc, _updatedAt desc) {    "title": coalesce(title, "Untitled"),    "slug": slug.current,  }
+export type ChatProjectListQueryResult = Array<{
+  title: string;
+  slug: string;
+}>;
+// Variable: chatExperienceListQuery
+// Query: *[_type == "experience"] | order(duration desc) {    role,    company,    duration,  }
+export type ChatExperienceListQueryResult = Array<{
+  role: string;
+  company: string;
+  duration: string;
+}>;
 // Variable: morePostsQuery
 // Query: *[_type == "post" && _id != $skip && defined(slug.current)] | order(date desc, _updatedAt desc) [0...$limit] {      _id,  "status": select(_originalId in path("drafts.**") => "draft", "published"),  "title": coalesce(title, "Untitled"),  "slug": slug.current,  excerpt,  coverImage,  images,  youtube,  "date": coalesce(date, _updatedAt),  "author": author->{firstName, lastName, picture},  }
 export type MorePostsQueryResult = Array<{
@@ -1577,6 +1590,8 @@ declare module "@sanity/client" {
     "\n  *[_type == \"certificates\"][0...20] {\n    \n  _type,\n  asset {\n    _ref,\n    _type,\n    _weak,\n  },\n  hotspot,\n  title,\n  crop,\n  description,\n  image {\n    _type,\n    asset {\n      _ref,\n      _type,\n      _weak,\n    },\n    hotspot,\n    crop,\n  },\n  alt,\n  caption,\n  credit\n\n  }\n": AllCertificateQueryResult;
     "\n  *[_type == \"experience\"] | order(duration desc) {\n    \n  role,\n  company,\n  duration,\n  description,\n  icon {\n    _type,\n    asset {\n      _ref,\n      _type,\n      _weak,\n    },\n    hotspot,\n    crop,\n  },\n  responsibilities,\n  link\n\n  }\n": AllExperienceQueryResult;
     "\n  *[_type == \"techStack\"] | order(title asc) {\n    \n  title,\n  description,\n  image {\n    _type,\n    asset {\n      _ref,\n      _type,\n      _weak,\n    },\n    hotspot,\n    crop,\n  },\n\n  }\n": AllTechStackQueryResult;
+    "\n  *[_type == \"project\" && defined(slug.current)] | order(date desc, _updatedAt desc) {\n    \"title\": coalesce(title, \"Untitled\"),\n    \"slug\": slug.current,\n  }\n": ChatProjectListQueryResult;
+    "\n  *[_type == \"experience\"] | order(duration desc) {\n    role,\n    company,\n    duration,\n  }\n": ChatExperienceListQueryResult;
     "\n  *[_type == \"post\" && _id != $skip && defined(slug.current)] | order(date desc, _updatedAt desc) [0...$limit] {\n    \n  _id,\n  \"status\": select(_originalId in path(\"drafts.**\") => \"draft\", \"published\"),\n  \"title\": coalesce(title, \"Untitled\"),\n  \"slug\": slug.current,\n  excerpt,\n  coverImage,\n  images,\n  youtube,\n  \"date\": coalesce(date, _updatedAt),\n  \"author\": author->{firstName, lastName, picture},\n\n  }\n": MorePostsQueryResult;
     "\n  *[_type == \"project\" && _id != $skip && defined(slug.current)] | order(date desc, _updatedAt desc) [0...$limit] {\n    \n  _id,\n  \"status\": select(_originalId in path(\"drafts.**\") => \"draft\", \"published\"),\n  \"title\": coalesce(title, \"Untitled\"),\n  \"slug\": slug.current,\n  excerpt,\n  coverImage,\n  hoverGif,\n  images,\n  icon,\n  externalLinkLabel,\n  externalLinkUrl,\n  youtube,\n  \"date\": coalesce(date, _updatedAt),\n  \"author\": author->{firstName, lastName, picture},\n\n  }\n": MoreProjectQueryResult;
     "\n  *[_type == \"post\" && slug.current == $slug] [0] {\n    content[]{\n    ...,\n    markDefs[]{\n      ...,\n      \n  _type == \"link\" => {\n    \"page\": page->slug.current,\n    \"post\": post->slug.current,\n    \"project\": project->slug.current\n  }\n\n    }\n  },\n    \n  _id,\n  \"status\": select(_originalId in path(\"drafts.**\") => \"draft\", \"published\"),\n  \"title\": coalesce(title, \"Untitled\"),\n  \"slug\": slug.current,\n  excerpt,\n  coverImage,\n  images,\n  youtube,\n  \"date\": coalesce(date, _updatedAt),\n  \"author\": author->{firstName, lastName, picture},\n\n  }\n": PostQueryResult;

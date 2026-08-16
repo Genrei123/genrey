@@ -7,13 +7,14 @@ import { Inter } from "next/font/google"
 import { draftMode } from "next/headers"
 import { VisualEditing, toPlainText } from "next-sanity"
 
+import ChatWidget from "@/app/components/Chatbot/ChatWidget"
 import DraftModeToast from "@/app/components/DraftModeToast"
 import NavigationProgress from "@/app/components/NavigationProgress"
 import Preloader from "@/app/components/shared/Preloader"
 import ScrollToTop from "@/app/components/shared/ScrollToTop"
 import * as demo from "@/sanity/lib/demo"
 import { sanityFetch, SanityLive } from "@/sanity/lib/live"
-import { settingsQuery } from "@/sanity/lib/queries"
+import { chatExperienceListQuery, chatProjectListQuery, settingsQuery } from "@/sanity/lib/queries"
 import { resolveOpenGraphImage } from "@/sanity/lib/utils"
 
 /**
@@ -75,6 +76,8 @@ export default async function RootLayout({
   children: React.ReactNode
 }) {
   const { isEnabled: isDraftMode } = await draftMode()
+  const { data: chatProjects } = await sanityFetch({ query: chatProjectListQuery, stega: false })
+  const { data: chatExperience } = await sanityFetch({ query: chatExperienceListQuery, stega: false })
 
   return (
     <html lang="en" className={`${inter.variable}`}>
@@ -96,6 +99,7 @@ export default async function RootLayout({
           <SanityLive />
           <main className="min-h-screen">{children}</main>
         </section>
+        <ChatWidget projects={chatProjects ?? []} experience={chatExperience ?? []} />
         <SpeedInsights />
       </body>
     </html>

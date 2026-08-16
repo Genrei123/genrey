@@ -317,6 +317,23 @@ export const allTechStackQuery = defineQuery(`
   }
 `);
 
+// Lightweight lists (title/slug only, no images) — power the chatbot's
+// project/experience picker so it doesn't drag full entry payloads along.
+export const chatProjectListQuery = defineQuery(`
+  *[_type == "project" && defined(slug.current)] | order(date desc, _updatedAt desc) {
+    "title": coalesce(title, "Untitled"),
+    "slug": slug.current,
+  }
+`);
+
+export const chatExperienceListQuery = defineQuery(`
+  *[_type == "experience"] | order(duration desc) {
+    role,
+    company,
+    duration,
+  }
+`);
+
 export const morePostsQuery = defineQuery(`
   *[_type == "post" && _id != $skip && defined(slug.current)] | order(date desc, _updatedAt desc) [0...$limit] {
     ${postFields}

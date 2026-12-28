@@ -1,5 +1,5 @@
 import {defineField, defineType} from 'sanity'
-import {DocumentTextIcon, ImageIcon} from '@sanity/icons'
+import {DocumentTextIcon} from '@sanity/icons'
 
 export const certificates = defineType({
     name: "certificates",

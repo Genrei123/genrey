@@ -4,7 +4,8 @@ import { type PortableTextBlock } from "next-sanity";
 import { sanityFetch } from "@/sanity/lib/live";
 import { projectPagesSlugs, projectQuery } from "@/sanity/lib/queries";
 import { resolveOpenGraphImage } from "@/sanity/lib/utils";
-import EntryDetailView from "@/app/components/shared/EntryDetailView";
+import EntryDetailView from "@/components/content/EntryDetailView";
+import { getProjectTechnicalProfile } from "@/lib/technical-profile";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -59,13 +60,16 @@ export default async function ProjectPage(props: Props) {
     <EntryDetailView
       title={project.title}
       excerpt={project.excerpt}
+      {...getProjectTechnicalProfile(project)}
       author={project.author}
       date={project.date}
       content={project.content as PortableTextBlock[]}
       coverImage={project.coverImage}
       images={project.images}
       youtube={project.youtube}
-      backHref="/#projects"
+      externalLinkUrl={project.externalLinkUrl}
+      externalLinkLabel={project.externalLinkLabel}
+      backHref="/projects"
       backLabel="All Projects"
     />
   );

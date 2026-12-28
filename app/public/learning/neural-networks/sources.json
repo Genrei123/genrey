@@ -1,0 +1,20 @@
+{
+  "owner": "Genrey O. Cristobal",
+  "sourceFiles": [
+    "operations.html",
+    "graph_viewer.html",
+    "operations.png",
+    "operations-full-preview.png"
+  ],
+  "viewer": {
+    "file": "operations.html",
+    "source": "Owner-provided operations.html, the populated output of graph_viewer.html",
+    "sourceSha256": "de56b766740776908db38e58797f9f9b210c65191183c08274aa7ce6360c4697",
+    "changes": "Added keyboard focus styling and responsive toolbar CSS only. Graph SVG, JSON data, and JavaScript are unchanged."
+  },
+  "image": {
+    "file": "/images/blog/neural-network-operations.png",
+    "source": "Owner-provided operations.png, copied unchanged",
+    "sha256": "db288511c847738e3409903ac39a96f4ff093bfccc18f71d0d46d31dcd8b8a59"
+  }
+}

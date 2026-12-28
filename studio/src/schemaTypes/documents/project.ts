@@ -42,6 +42,22 @@ export const project = defineType({
       type: 'text',
     }),
     defineField({
+      name: 'technicalSummary',
+      title: 'Technical contribution',
+      description: 'A short explanation of what you built and how you used the technologies below.',
+      type: 'text',
+      rows: 3,
+    }),
+    defineField({
+      name: 'technologies',
+      title: 'Technologies',
+      description: 'Languages, frameworks, databases, and techniques used in this project.',
+      type: 'array',
+      of: [{type: 'string'}],
+      options: {layout: 'tags'},
+      validation: (rule) => rule.unique(),
+    }),
+    defineField({
       name: 'youtube',
       title: 'YouTube Video URL',
       type: 'url',
@@ -51,18 +67,21 @@ export const project = defineType({
       name: 'externalLinkLabel',
       title: 'External Link Label',
       type: 'string',
-      description: 'Button text for the projects showcase page, e.g. "View on GitHub" or "Download".',
+      description:
+        'Button text for the projects showcase page, e.g. "View on GitHub" or "Download".',
     }),
     defineField({
       name: 'externalLinkUrl',
       title: 'External Link URL',
       type: 'url',
-      description: 'Where the external link button should go (GitHub repo, download page, live site, etc).',
+      description:
+        'Where the external link button should go (GitHub repo, download page, live site, etc).',
     }),
     defineField({
       name: 'icon',
       title: 'Project Icon',
-      description: 'Optional small app/project icon or logo, shown alongside the cover image on the projects showcase page.',
+      description:
+        'Optional small app/project icon or logo, shown alongside the cover image on the projects showcase page.',
       type: 'image',
       options: {
         hotspot: true,

@@ -21,6 +21,8 @@ const projectFields = /* groq */ `
   "title": coalesce(title, "Untitled"),
   "slug": slug.current,
   excerpt,
+  technicalSummary,
+  technologies,
   coverImage,
   hoverGif,
   images,
@@ -33,6 +35,7 @@ const projectFields = /* groq */ `
 `;
 
 const galleryFields = /* groq */ `
+  _id,
   _type,
   asset {
     _ref,
@@ -59,6 +62,7 @@ const galleryFields = /* groq */ `
 `;
 
 const certicateFields = /* groq */ `
+  _id,
   _type,
   asset {
     _ref,
@@ -85,10 +89,18 @@ const certicateFields = /* groq */ `
 `;
 
 const experienceFields = /* groq */ `
+  _id,
   role,
   company,
   duration,
   description,
+  previewImage {
+    _type,
+    asset { _ref, _type, _weak },
+    hotspot,
+    crop,
+    alt,
+  },
   icon {
     _type,
     asset {
@@ -100,6 +112,7 @@ const experienceFields = /* groq */ `
     crop,
   },
   responsibilities,
+  technologies,
   link
 `;
 
@@ -386,6 +399,3 @@ export const pagesSlugs = defineQuery(`
   *[_type == "page" && defined(slug.current)]
   {"slug": slug.current}
 `);
-
-
-

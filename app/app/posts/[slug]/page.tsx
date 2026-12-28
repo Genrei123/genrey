@@ -4,7 +4,7 @@ import { type PortableTextBlock } from "next-sanity";
 import { sanityFetch } from "@/sanity/lib/live";
 import { postPagesSlugs, postQuery } from "@/sanity/lib/queries";
 import { resolveOpenGraphImage } from "@/sanity/lib/utils";
-import EntryDetailView from "@/app/components/shared/EntryDetailView";
+import EntryDetailView from "@/components/content/EntryDetailView";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -75,7 +75,7 @@ export default async function PostPage(props: Props) {
       coverImage={post.coverImage}
       images={post.images}
       youtube={post.youtube}
-      backHref="/#Posts"
+      backHref="/#blog"
       backLabel="All Posts"
     />
   );

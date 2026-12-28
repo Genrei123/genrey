@@ -2,7 +2,11 @@ import type { Config } from "tailwindcss";
 
 
 export default {
-  content: ["./app/**/*.{ts,tsx}", "./sanity/**/*.{ts,tsx}"],
+  content: [
+    "./app/**/*.{ts,tsx}",
+    "./components/**/*.{ts,tsx}",
+    "./sanity/**/*.{ts,tsx}",
+  ],
   daisyui: {
     darkTheme: "dark",
    },
@@ -98,7 +102,7 @@ export default {
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)"],
+        sans: ["var(--font-host)", "sans-serif"],
       },
     },
   },

@@ -85,7 +85,7 @@ npm run serve
 
 Both connect to Sanity project `1fqlmhsf`, dataset `production`. `npm run setup` copies the example files to `app/.env.local` and `studio/.env.local` only when those files do not exist. Existing environment files are preserved. Published content is public; sign in to Studio to edit it.
 
-Set `SANITY_API_READ_TOKEN` in `app/.env.local` to a valid Sanity viewer token for draft preview. It is used only on the server by live queries and the draft-mode endpoint. `GITHUB_TOKEN` enables the live contribution graph; `GEMINI_API_KEY` enables chatbot replies. Neither is needed to start the applications. Keep credentials in ignored environment files.
+Set `SANITY_API_READ_TOKEN` in `app/.env.local` to a valid Sanity viewer token for draft preview. It is used only on the server by live queries and the draft-mode endpoint. The chat interface is removed; `GEMINI_API_KEY` is only used by the retained chat API and is optional for local startup. Keep credentials in ignored environment files.
 
 ## Workspace commands
 
@@ -107,7 +107,7 @@ The existing workspace commands such as `npm run build --workspace=app` also use
 
 ## Sanity types
 
-Studio's schema in `studio/src/schemaTypes/` is the source of truth. Nx runs schema extraction, Studio type generation, and frontend type generation in sequence before either application serves or builds. This also avoids competing writes to Sanity's shared CLI config on Windows. Required field validation is reflected in generated types. Query scanning covers both `app/sanity/` and `app/app/`.
+Studio's schema in `studio/src/schemaTypes/` is the source of truth. Nx runs schema extraction, Studio type generation, and frontend type generation in sequence before either application serves or builds. This also avoids competing writes to Sanity's shared CLI config on Windows. Required field validation is reflected in generated types. Query scanning covers `app/sanity/`, `app/app/`, `app/components/`, and `app/lib/`.
 
 Type generation is configured in each workspace's `sanity.cli.ts`. Commit `studio/schema.json`, `studio/sanity.types.ts`, and `app/sanity.types.ts` when schemas or queries change. Regenerate with `npm run typegen`; never edit generated types manually. Nx caches schema extraction, type generation, linting, and type checks. Production builds always run so current CMS content is included. After changing a schema or query during a running dev session, rerun `npm run typegen` (or restart `npm run serve`).
 
@@ -124,3 +124,7 @@ npm run content:fix-rescon
 To apply it, set `SANITY_AUTH_TOKEN` in a root `.env.local` to a valid editor credential, then run `npm run content:fix-rescon -- --apply`. The script saves a local backup under ignored `artifacts/`, patches only matching post titles using revision checks, and verifies the result. It does not publish unrelated draft changes. Vercel's existing rendered pages can need live revalidation or a new deployment after CMS content changes.
 
 See [project investigation notes](docs/project-investigation.md) for the architecture and the issues addressed by this integration.
+
+See [frontend folder structure](docs/frontend-structure.md) for page folders, their sections, and reusable components.
+
+The homepage now follows a résumé, work, gallery, and writing sequence. See the [redesign plan](docs/redesign-plan.md) and [design review](docs/redesign-review.md) for the layout decisions and verification results.

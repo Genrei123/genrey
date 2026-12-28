@@ -1,0 +1,14 @@
+[
+  {
+    "file": "graduation.png",
+    "source": "User-provided graduation photograph",
+    "use": "Decorative background in the Education section",
+    "originalDimensions": { "width": 1290, "height": 855 }
+  },
+  {
+    "file": "program-committee.png",
+    "source": "User-provided Program Committee Head photograph",
+    "use": "Hover, keyboard, and tap preview for Head of the Program Committee",
+    "originalDimensions": { "width": 1600, "height": 1600 }
+  }
+]

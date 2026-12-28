@@ -1,6 +1,6 @@
 import createImageUrlBuilder from "@sanity/image-url";
 import { Link } from "@/sanity.types";
-import { dataset, projectId, studioUrl } from "@/sanity/lib/api";
+import { dataset, projectId, studioUrl } from "./api";
 import { createDataAttribute, CreateDataAttributeProps } from "next-sanity";
 
 const imageBuilder = createImageUrlBuilder({

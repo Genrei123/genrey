@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { getKnowledgeBase } from "@/app/lib/chatbot/knowledge";
-import { checkRateLimit, type RateLimitConfig } from "@/app/lib/chatbot/rateLimit";
+import { getKnowledgeBase } from "@/lib/chatbot/knowledge";
+import { checkRateLimit, type RateLimitConfig } from "@/lib/chatbot/rateLimit";
 
 export const runtime = "nodejs";
 

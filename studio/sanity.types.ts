@@ -168,7 +168,21 @@ export type Experience = {
     crop?: SanityImageCrop
     _type: 'image'
   }
+  previewImage?: {
+    asset?: {
+      _ref: string
+      _type: 'reference'
+      _weak?: boolean
+      [internalGroqTypeReferenceTo]?: 'sanity.imageAsset'
+    }
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    alt?: string
+    _type: 'image'
+  }
   responsibilities?: Array<string>
+  technologies?: Array<string>
   link?: string
 }
 
@@ -274,6 +288,8 @@ export type Project = {
   slug: Slug
   content?: BlockContent
   excerpt?: string
+  technicalSummary?: string
+  technologies?: Array<string>
   youtube?: string
   externalLinkLabel?: string
   externalLinkUrl?: string

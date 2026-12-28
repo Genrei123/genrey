@@ -168,7 +168,21 @@ export type Experience = {
     crop?: SanityImageCrop;
     _type: "image";
   };
+  previewImage?: {
+    asset?: {
+      _ref: string;
+      _type: "reference";
+      _weak?: boolean;
+      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+    };
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
   responsibilities?: Array<string>;
+  technologies?: Array<string>;
   link?: string;
 };
 
@@ -274,6 +288,8 @@ export type Project = {
   slug: Slug;
   content?: BlockContent;
   excerpt?: string;
+  technicalSummary?: string;
+  technologies?: Array<string>;
   youtube?: string;
   externalLinkLabel?: string;
   externalLinkUrl?: string;
@@ -1062,13 +1078,15 @@ export type AllPostsQueryResult = Array<{
   } | null;
 }>;
 // Variable: allProjectsQuery
-// Query: *[_type == "project" && defined(slug.current)] | order(date desc, _updatedAt desc) {      _id,  "status": select(_originalId in path("drafts.**") => "draft", "published"),  "title": coalesce(title, "Untitled"),  "slug": slug.current,  excerpt,  coverImage,  hoverGif,  images,  icon,  externalLinkLabel,  externalLinkUrl,  youtube,  "date": coalesce(date, _updatedAt),  "author": author->{firstName, lastName, picture},  }
+// Query: *[_type == "project" && defined(slug.current)] | order(date desc, _updatedAt desc) {      _id,  "status": select(_originalId in path("drafts.**") => "draft", "published"),  "title": coalesce(title, "Untitled"),  "slug": slug.current,  excerpt,  technicalSummary,  technologies,  coverImage,  hoverGif,  images,  icon,  externalLinkLabel,  externalLinkUrl,  youtube,  "date": coalesce(date, _updatedAt),  "author": author->{firstName, lastName, picture},  }
 export type AllProjectsQueryResult = Array<{
   _id: string;
   status: "draft" | "published";
   title: string;
   slug: string;
   excerpt: string | null;
+  technicalSummary: string | null;
+  technologies: Array<string> | null;
   coverImage: {
     asset?: {
       _ref: string;
@@ -1144,8 +1162,9 @@ export type AllProjectsQueryResult = Array<{
   } | null;
 }>;
 // Variable: allGalleryImagesQuery
-// Query: *[_type == "gallery"][0...100] {      _type,  asset {    _ref,    _type,    _weak,  },  hotspot,  crop,  title,  description,  image {    _type,    asset {      _ref,      _type,      _weak,    },    hotspot,    crop,  },  alt,  caption,  credit  }
+// Query: *[_type == "gallery"][0...100] {      _id,  _type,  asset {    _ref,    _type,    _weak,  },  hotspot,  crop,  title,  description,  image {    _type,    asset {      _ref,      _type,      _weak,    },    hotspot,    crop,  },  alt,  caption,  credit  }
 export type AllGalleryImagesQueryResult = Array<{
+  _id: string;
   _type: "gallery";
   asset: null;
   hotspot: null;
@@ -1167,8 +1186,9 @@ export type AllGalleryImagesQueryResult = Array<{
   credit: string | null;
 }>;
 // Variable: allCertificateQuery
-// Query: *[_type == "certificates"][0...20] {      _type,  asset {    _ref,    _type,    _weak,  },  hotspot,  title,  crop,  description,  image {    _type,    asset {      _ref,      _type,      _weak,    },    hotspot,    crop,  },  alt,  caption,  credit  }
+// Query: *[_type == "certificates"][0...20] {      _id,  _type,  asset {    _ref,    _type,    _weak,  },  hotspot,  title,  crop,  description,  image {    _type,    asset {      _ref,      _type,      _weak,    },    hotspot,    crop,  },  alt,  caption,  credit  }
 export type AllCertificateQueryResult = Array<{
+  _id: string;
   _type: "certificates";
   asset: null;
   hotspot: null;
@@ -1190,12 +1210,24 @@ export type AllCertificateQueryResult = Array<{
   credit: string | null;
 }>;
 // Variable: allExperienceQuery
-// Query: *[_type == "experience"] | order(duration desc) {      role,  company,  duration,  description,  icon {    _type,    asset {      _ref,      _type,      _weak,    },    hotspot,    crop,  },  responsibilities,  link  }
+// Query: *[_type == "experience"] | order(duration desc) {      _id,  role,  company,  duration,  description,  previewImage {    _type,    asset { _ref, _type, _weak },    hotspot,    crop,    alt,  },  icon {    _type,    asset {      _ref,      _type,      _weak,    },    hotspot,    crop,  },  responsibilities,  technologies,  link  }
 export type AllExperienceQueryResult = Array<{
+  _id: string;
   role: string;
   company: string;
   duration: string;
   description: string;
+  previewImage: {
+    _type: "image";
+    asset: {
+      _ref: string;
+      _type: "reference";
+      _weak: boolean | null;
+    } | null;
+    hotspot: SanityImageHotspot | null;
+    crop: SanityImageCrop | null;
+    alt: string | null;
+  } | null;
   icon: {
     _type: "image";
     asset: {
@@ -1207,6 +1239,7 @@ export type AllExperienceQueryResult = Array<{
     crop: SanityImageCrop | null;
   };
   responsibilities: Array<string> | null;
+  technologies: Array<string> | null;
   link: string | null;
 }>;
 // Variable: allTechStackQuery
@@ -1294,13 +1327,15 @@ export type MorePostsQueryResult = Array<{
   } | null;
 }>;
 // Variable: moreProjectQuery
-// Query: *[_type == "project" && _id != $skip && defined(slug.current)] | order(date desc, _updatedAt desc) [0...$limit] {      _id,  "status": select(_originalId in path("drafts.**") => "draft", "published"),  "title": coalesce(title, "Untitled"),  "slug": slug.current,  excerpt,  coverImage,  hoverGif,  images,  icon,  externalLinkLabel,  externalLinkUrl,  youtube,  "date": coalesce(date, _updatedAt),  "author": author->{firstName, lastName, picture},  }
+// Query: *[_type == "project" && _id != $skip && defined(slug.current)] | order(date desc, _updatedAt desc) [0...$limit] {      _id,  "status": select(_originalId in path("drafts.**") => "draft", "published"),  "title": coalesce(title, "Untitled"),  "slug": slug.current,  excerpt,  technicalSummary,  technologies,  coverImage,  hoverGif,  images,  icon,  externalLinkLabel,  externalLinkUrl,  youtube,  "date": coalesce(date, _updatedAt),  "author": author->{firstName, lastName, picture},  }
 export type MoreProjectQueryResult = Array<{
   _id: string;
   status: "draft" | "published";
   title: string;
   slug: string;
   excerpt: string | null;
+  technicalSummary: string | null;
+  technologies: Array<string> | null;
   coverImage: {
     asset?: {
       _ref: string;
@@ -1454,7 +1489,7 @@ export type PostQueryResult = {
   } | null;
 } | null;
 // Variable: projectQuery
-// Query: *[_type == "project" && slug.current == $slug] [0] {    content[]{    ...,    markDefs[]{      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current,    "project": project->slug.current  }    }  },      _id,  "status": select(_originalId in path("drafts.**") => "draft", "published"),  "title": coalesce(title, "Untitled"),  "slug": slug.current,  excerpt,  coverImage,  hoverGif,  images,  icon,  externalLinkLabel,  externalLinkUrl,  youtube,  "date": coalesce(date, _updatedAt),  "author": author->{firstName, lastName, picture},  }
+// Query: *[_type == "project" && slug.current == $slug] [0] {    content[]{    ...,    markDefs[]{      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current,    "project": project->slug.current  }    }  },      _id,  "status": select(_originalId in path("drafts.**") => "draft", "published"),  "title": coalesce(title, "Untitled"),  "slug": slug.current,  excerpt,  technicalSummary,  technologies,  coverImage,  hoverGif,  images,  icon,  externalLinkLabel,  externalLinkUrl,  youtube,  "date": coalesce(date, _updatedAt),  "author": author->{firstName, lastName, picture},  }
 export type ProjectQueryResult = {
   content: Array<{
     children?: Array<{
@@ -1484,6 +1519,8 @@ export type ProjectQueryResult = {
   title: string;
   slug: string;
   excerpt: string | null;
+  technicalSummary: string | null;
+  technologies: Array<string> | null;
   coverImage: {
     asset?: {
       _ref: string;
@@ -1585,17 +1622,17 @@ declare module "@sanity/client" {
     "\n  *[_type == \"project\" || _type == \"page\" || _type == \"post\" && defined(slug.current)] | order(_type asc) {\n    \"slug\": slug.current,\n    _type,\n    _updatedAt,\n  }\n": | SitemapDataResult;
     "\n  *[_type == \"page\" || _type == \"project\" && defined(slug.current)] | order(_type asc) {\n    \"slug\": slug.current,\n    _type,\n    _updatedAt,\n  }\n": | SitemapDataProjectResult;
     "\n  *[_type == \"post\" && defined(slug.current)] | order(date desc, _updatedAt desc) {\n    \n  _id,\n  \"status\": select(_originalId in path(\"drafts.**\") => \"draft\", \"published\"),\n  \"title\": coalesce(title, \"Untitled\"),\n  \"slug\": slug.current,\n  excerpt,\n  coverImage,\n  images,\n  youtube,\n  \"date\": coalesce(date, _updatedAt),\n  \"author\": author->{firstName, lastName, picture},\n\n  }\n": | AllPostsQueryResult;
-    "\n  *[_type == \"project\" && defined(slug.current)] | order(date desc, _updatedAt desc) {\n    \n  _id,\n  \"status\": select(_originalId in path(\"drafts.**\") => \"draft\", \"published\"),\n  \"title\": coalesce(title, \"Untitled\"),\n  \"slug\": slug.current,\n  excerpt,\n  coverImage,\n  hoverGif,\n  images,\n  icon,\n  externalLinkLabel,\n  externalLinkUrl,\n  youtube,\n  \"date\": coalesce(date, _updatedAt),\n  \"author\": author->{firstName, lastName, picture},\n\n  }\n": | AllProjectsQueryResult;
-    "\n  *[_type == \"gallery\"][0...100] {\n    \n  _type,\n  asset {\n    _ref,\n    _type,\n    _weak,\n  },\n  hotspot,\n  crop,\n  title,\n  description,\n  image {\n    _type,\n    asset {\n      _ref,\n      _type,\n      _weak,\n    },\n    hotspot,\n    crop,\n  },\n  alt,\n  caption,\n  credit\n\n  }\n": | AllGalleryImagesQueryResult;
-    "\n  *[_type == \"certificates\"][0...20] {\n    \n  _type,\n  asset {\n    _ref,\n    _type,\n    _weak,\n  },\n  hotspot,\n  title,\n  crop,\n  description,\n  image {\n    _type,\n    asset {\n      _ref,\n      _type,\n      _weak,\n    },\n    hotspot,\n    crop,\n  },\n  alt,\n  caption,\n  credit\n\n  }\n": | AllCertificateQueryResult;
-    "\n  *[_type == \"experience\"] | order(duration desc) {\n    \n  role,\n  company,\n  duration,\n  description,\n  icon {\n    _type,\n    asset {\n      _ref,\n      _type,\n      _weak,\n    },\n    hotspot,\n    crop,\n  },\n  responsibilities,\n  link\n\n  }\n": | AllExperienceQueryResult;
+    "\n  *[_type == \"project\" && defined(slug.current)] | order(date desc, _updatedAt desc) {\n    \n  _id,\n  \"status\": select(_originalId in path(\"drafts.**\") => \"draft\", \"published\"),\n  \"title\": coalesce(title, \"Untitled\"),\n  \"slug\": slug.current,\n  excerpt,\n  technicalSummary,\n  technologies,\n  coverImage,\n  hoverGif,\n  images,\n  icon,\n  externalLinkLabel,\n  externalLinkUrl,\n  youtube,\n  \"date\": coalesce(date, _updatedAt),\n  \"author\": author->{firstName, lastName, picture},\n\n  }\n": | AllProjectsQueryResult;
+    "\n  *[_type == \"gallery\"][0...100] {\n    \n  _id,\n  _type,\n  asset {\n    _ref,\n    _type,\n    _weak,\n  },\n  hotspot,\n  crop,\n  title,\n  description,\n  image {\n    _type,\n    asset {\n      _ref,\n      _type,\n      _weak,\n    },\n    hotspot,\n    crop,\n  },\n  alt,\n  caption,\n  credit\n\n  }\n": | AllGalleryImagesQueryResult;
+    "\n  *[_type == \"certificates\"][0...20] {\n    \n  _id,\n  _type,\n  asset {\n    _ref,\n    _type,\n    _weak,\n  },\n  hotspot,\n  title,\n  crop,\n  description,\n  image {\n    _type,\n    asset {\n      _ref,\n      _type,\n      _weak,\n    },\n    hotspot,\n    crop,\n  },\n  alt,\n  caption,\n  credit\n\n  }\n": | AllCertificateQueryResult;
+    "\n  *[_type == \"experience\"] | order(duration desc) {\n    \n  _id,\n  role,\n  company,\n  duration,\n  description,\n  previewImage {\n    _type,\n    asset { _ref, _type, _weak },\n    hotspot,\n    crop,\n    alt,\n  },\n  icon {\n    _type,\n    asset {\n      _ref,\n      _type,\n      _weak,\n    },\n    hotspot,\n    crop,\n  },\n  responsibilities,\n  technologies,\n  link\n\n  }\n": | AllExperienceQueryResult;
     "\n  *[_type == \"techStack\"] | order(title asc) {\n    \n  title,\n  description,\n  image {\n    _type,\n    asset {\n      _ref,\n      _type,\n      _weak,\n    },\n    hotspot,\n    crop,\n  },\n\n  }\n": | AllTechStackQueryResult;
     "\n  *[_type == \"project\" && defined(slug.current)] | order(date desc, _updatedAt desc) {\n    \"title\": coalesce(title, \"Untitled\"),\n    \"slug\": slug.current,\n  }\n": | ChatProjectListQueryResult;
     "\n  *[_type == \"experience\"] | order(duration desc) {\n    role,\n    company,\n    duration,\n  }\n": | ChatExperienceListQueryResult;
     "\n  *[_type == \"post\" && _id != $skip && defined(slug.current)] | order(date desc, _updatedAt desc) [0...$limit] {\n    \n  _id,\n  \"status\": select(_originalId in path(\"drafts.**\") => \"draft\", \"published\"),\n  \"title\": coalesce(title, \"Untitled\"),\n  \"slug\": slug.current,\n  excerpt,\n  coverImage,\n  images,\n  youtube,\n  \"date\": coalesce(date, _updatedAt),\n  \"author\": author->{firstName, lastName, picture},\n\n  }\n": | MorePostsQueryResult;
-    "\n  *[_type == \"project\" && _id != $skip && defined(slug.current)] | order(date desc, _updatedAt desc) [0...$limit] {\n    \n  _id,\n  \"status\": select(_originalId in path(\"drafts.**\") => \"draft\", \"published\"),\n  \"title\": coalesce(title, \"Untitled\"),\n  \"slug\": slug.current,\n  excerpt,\n  coverImage,\n  hoverGif,\n  images,\n  icon,\n  externalLinkLabel,\n  externalLinkUrl,\n  youtube,\n  \"date\": coalesce(date, _updatedAt),\n  \"author\": author->{firstName, lastName, picture},\n\n  }\n": | MoreProjectQueryResult;
+    "\n  *[_type == \"project\" && _id != $skip && defined(slug.current)] | order(date desc, _updatedAt desc) [0...$limit] {\n    \n  _id,\n  \"status\": select(_originalId in path(\"drafts.**\") => \"draft\", \"published\"),\n  \"title\": coalesce(title, \"Untitled\"),\n  \"slug\": slug.current,\n  excerpt,\n  technicalSummary,\n  technologies,\n  coverImage,\n  hoverGif,\n  images,\n  icon,\n  externalLinkLabel,\n  externalLinkUrl,\n  youtube,\n  \"date\": coalesce(date, _updatedAt),\n  \"author\": author->{firstName, lastName, picture},\n\n  }\n": | MoreProjectQueryResult;
     "\n  *[_type == \"post\" && slug.current == $slug] [0] {\n    content[]{\n    ...,\n    markDefs[]{\n      ...,\n      \n  _type == \"link\" => {\n    \"page\": page->slug.current,\n    \"post\": post->slug.current,\n    \"project\": project->slug.current\n  }\n\n    }\n  },\n    \n  _id,\n  \"status\": select(_originalId in path(\"drafts.**\") => \"draft\", \"published\"),\n  \"title\": coalesce(title, \"Untitled\"),\n  \"slug\": slug.current,\n  excerpt,\n  coverImage,\n  images,\n  youtube,\n  \"date\": coalesce(date, _updatedAt),\n  \"author\": author->{firstName, lastName, picture},\n\n  }\n": | PostQueryResult;
-    "\n  *[_type == \"project\" && slug.current == $slug] [0] {\n    content[]{\n    ...,\n    markDefs[]{\n      ...,\n      \n  _type == \"link\" => {\n    \"page\": page->slug.current,\n    \"post\": post->slug.current,\n    \"project\": project->slug.current\n  }\n\n    }\n  },\n    \n  _id,\n  \"status\": select(_originalId in path(\"drafts.**\") => \"draft\", \"published\"),\n  \"title\": coalesce(title, \"Untitled\"),\n  \"slug\": slug.current,\n  excerpt,\n  coverImage,\n  hoverGif,\n  images,\n  icon,\n  externalLinkLabel,\n  externalLinkUrl,\n  youtube,\n  \"date\": coalesce(date, _updatedAt),\n  \"author\": author->{firstName, lastName, picture},\n\n  }\n": | ProjectQueryResult;
+    "\n  *[_type == \"project\" && slug.current == $slug] [0] {\n    content[]{\n    ...,\n    markDefs[]{\n      ...,\n      \n  _type == \"link\" => {\n    \"page\": page->slug.current,\n    \"post\": post->slug.current,\n    \"project\": project->slug.current\n  }\n\n    }\n  },\n    \n  _id,\n  \"status\": select(_originalId in path(\"drafts.**\") => \"draft\", \"published\"),\n  \"title\": coalesce(title, \"Untitled\"),\n  \"slug\": slug.current,\n  excerpt,\n  technicalSummary,\n  technologies,\n  coverImage,\n  hoverGif,\n  images,\n  icon,\n  externalLinkLabel,\n  externalLinkUrl,\n  youtube,\n  \"date\": coalesce(date, _updatedAt),\n  \"author\": author->{firstName, lastName, picture},\n\n  }\n": | ProjectQueryResult;
     "\n  *[_type == \"post\" && defined(slug.current)]\n  {\"slug\": slug.current}\n": | PostPagesSlugsResult;
     "\n  *[_type == \"project\" && defined(slug.current)]\n  {\"slug\": slug.current}\n": | ProjectPagesSlugsResult;
     "\n  *[_type == \"page\" && defined(slug.current)]\n  {\"slug\": slug.current}\n": | PagesSlugsResult;

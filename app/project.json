@@ -23,8 +23,14 @@
       "cache": true,
       "options": { "command": "sanity typegen generate", "cwd": "app" }
     },
+    "next-types": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": { "command": "next typegen", "cwd": "app" }
+    },
     "typecheck": {
       "executor": "nx:run-commands",
+      "dependsOn": ["typegen", "next-types"],
       "inputs": ["default", "^default"],
       "options": { "command": "tsc --noEmit --incremental false", "cwd": "app" }
     },

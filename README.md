@@ -105,6 +105,8 @@ Set `SANITY_API_READ_TOKEN` in `app/.env.local` to a valid Sanity viewer token f
 
 The existing workspace commands such as `npm run build --workspace=app` also use Nx. Runtime tools stay in their original workspaces; no framework generator or Nx Cloud account is required.
 
+Frontend type checking also runs `next typegen` through Nx before TypeScript. This generates the route and image declarations needed on a clean checkout without starting the development server or running a production build.
+
 ## Sanity types
 
 Studio's schema in `studio/src/schemaTypes/` is the source of truth. Nx runs schema extraction, Studio type generation, and frontend type generation in sequence before either application serves or builds. This also avoids competing writes to Sanity's shared CLI config on Windows. Required field validation is reflected in generated types. Query scanning covers `app/sanity/`, `app/app/`, `app/components/`, and `app/lib/`.

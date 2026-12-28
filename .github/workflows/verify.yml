@@ -1,0 +1,28 @@
+name: Verify workspace
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      NX_DAEMON: 'false'
+      NEXT_PUBLIC_SANITY_PROJECT_ID: 1fqlmhsf
+      NEXT_PUBLIC_SANITY_DATASET: production
+      SANITY_STUDIO_PROJECT_ID: 1fqlmhsf
+      SANITY_STUDIO_DATASET: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run build
+      - name: Check committed Sanity types are current
+        run: git diff --exit-code -- studio/schema.json studio/sanity.types.ts app/sanity.types.ts

@@ -16,10 +16,9 @@ import {
   type DocumentLocation,
 } from 'sanity/presentation'
 import { assist } from '@sanity/assist'
-import { certificates } from './src/schemaTypes/documents/certificates'
 
 // Environment variables for project configuration
-const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'your-projectID'
+const projectId = process.env.SANITY_STUDIO_PROJECT_ID || '1fqlmhsf'
 const dataset = process.env.SANITY_STUDIO_DATASET || 'production'
 
 // URL for preview functionality, defaults to localhost:3000 if not set
@@ -40,7 +39,7 @@ function resolveHref(documentType?: string, slug?: string): string | undefined {
     case 'page':
       return slug ? `/${slug}` : undefined
     case 'project':
-      return slug ? `/${slug}` : undefined
+      return slug ? `/projects/${slug}` : undefined
     default:
       console.warn('Invalid document type:', documentType)
       return undefined
@@ -50,7 +49,7 @@ function resolveHref(documentType?: string, slug?: string): string | undefined {
 // Main Sanity configuration
 export default defineConfig({
   name: 'default',
-  title: 'Clean Next.js + Sanity',
+  title: 'Genrey Portfolio',
 
   projectId,
   dataset,
@@ -76,7 +75,7 @@ export default defineConfig({
             filter: `_type == "post" && slug.current == $slug || _id == $slug`,
           },
           {
-            route: '/project/:slug',
+            route: '/projects/:slug',
             filter: `_type == "project" && slug.current == $slug || _id == $slug`,
           },
         ]),

@@ -1,0 +1,43 @@
+{
+  "$schema": "../node_modules/nx/schemas/project-schema.json",
+  "name": "studio",
+  "projectType": "application",
+  "sourceRoot": "studio/src",
+  "targets": {
+    "serve": {
+      "executor": "nx:run-commands",
+      "dependsOn": [{ "projects": ["frontend"], "target": "typegen" }],
+      "options": { "command": "sanity dev", "cwd": "studio" }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "dependsOn": [{ "projects": ["frontend"], "target": "typegen" }],
+      "outputs": ["{projectRoot}/dist"],
+      "options": { "command": "sanity build", "cwd": "studio" }
+    },
+    "extract-types": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "outputs": ["{projectRoot}/schema.json"],
+      "options": {
+        "command": "sanity schema extract --enforce-required-fields",
+        "cwd": "studio"
+      }
+    },
+    "typegen": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["extract-types"],
+      "cache": true,
+      "outputs": ["{projectRoot}/sanity.types.ts"],
+      "options": { "command": "sanity typegen generate", "cwd": "studio" }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": { "command": "tsc --noEmit --incremental false", "cwd": "studio" }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": { "command": "eslint . --ext .ts,.tsx --ignore-pattern sanity.types.ts --ignore-pattern dist --ignore-pattern .sanity", "cwd": "studio" }
+    }
+  }
+}

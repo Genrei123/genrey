@@ -1,10 +1,23 @@
 {
   "name": "genrey-blog-site",
   "description": "Things that I do",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0",
+    "npm": ">=10"
+  },
   "scripts": {
-    "dev": "npm-run-all --parallel dev:*",
-    "dev:next": "npm run dev --workspace=app",
-    "dev:studio": "npm run dev --workspace=studio",
+    "bootstrap": "node scripts/bootstrap.mjs",
+    "setup": "node scripts/setup.mjs",
+    "dev": "npm run serve",
+    "serve": "nx run-many --target=serve --projects=frontend,studio --parallel=2 --outputStyle=stream",
+    "dev:next": "nx serve frontend",
+    "dev:studio": "nx serve studio",
+    "build": "nx run-many --target=build --projects=frontend,studio",
+    "typegen": "nx run-many --target=typegen --projects=frontend,studio",
+    "typecheck": "nx run-many --target=typecheck --projects=frontend,studio",
+    "lint": "nx run-many --target=lint --projects=frontend,studio",
+    "content:fix-rescon": "node --env-file-if-exists=.env.local scripts/fix-rescon-year.mjs",
     "import-sample-data": "cd studio && sanity dataset import sample-data.tar.gz --replace"
   },
   "keywords": [
@@ -23,7 +36,15 @@
   "devDependencies": {
     "@types/babel__traverse": "^7.28.0",
     "daisyui": "^5.0.4",
-    "npm-run-all": "^4.1.5"
+    "nx": "22.6.0"
+  },
+  "nx": {
+    "includedScripts": []
+  },
+  "overrides": {
+    "sanity": "^4.22.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.0.14",

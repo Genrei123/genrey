@@ -1,0 +1,47 @@
+{
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "defaultBase": "main",
+  "namedInputs": {
+    "default": [
+      "{projectRoot}/**/*",
+      "!{projectRoot}/node_modules/**/*",
+      "!{projectRoot}/.next/**/*",
+      "!{projectRoot}/.sanity/**/*",
+      "!{projectRoot}/dist/**/*",
+      "!{projectRoot}/*.tsbuildinfo",
+      "!{projectRoot}/schema.json",
+      "!{projectRoot}/sanity.types.ts",
+      "sharedGlobals"
+    ],
+    "sharedGlobals": [
+      "{workspaceRoot}/package.json",
+      "{workspaceRoot}/package-lock.json",
+      "{workspaceRoot}/nx.json",
+      {
+        "runtime": "node --version"
+      }
+    ]
+  },
+  "targetDefaults": {
+    "serve": {
+      "cache": false,
+      "continuous": true
+    },
+    "typecheck": {
+      "dependsOn": [
+        "typegen"
+      ],
+      "cache": true
+    },
+    "lint": {
+      "cache": true
+    },
+    "build": {
+      "dependsOn": [
+        "typegen"
+      ],
+      "cache": false
+    }
+  },
+  "analytics": false
+}

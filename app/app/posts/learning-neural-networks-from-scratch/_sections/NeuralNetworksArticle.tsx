@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { neuralNetworksPost } from "@/lib/posts";
 import ComputationGraph from "@/components/content/ComputationGraph";
+import Link from "next/link";
 
 export default function NeuralNetworksArticle() {
   return (
@@ -112,6 +113,28 @@ export default function NeuralNetworksArticle() {
         easier to inspect.
       </p>
 
+      <h2>My 2026 learning record</h2>
+      <p>
+        I kept my original Python Value class alongside the forward-pass graph
+        and close-up views of individual nodes. These are the calculations I can
+        inspect now as I continue studying the backward pass.
+      </p>
+      <a
+        className="year-article-image"
+        href="/images/2026/neural-networks.png"
+        target="_blank"
+        rel="noreferrer noopener"
+        aria-label="Open the full-size neural-network learning collage"
+      >
+        <Image
+          src="/images/2026/neural-networks.png"
+          alt="The original forward-pass graph, Python Value class, and selected nodes from the larger graph viewer."
+          width={1350}
+          height={1350}
+          sizes="(max-width: 800px) 100vw, 760px"
+          quality={90}
+        />
+      </a>
       <h2>Learning references</h2>
       <p>
         Andrej Karpathy is the inspiration for this work. His{" "}
@@ -123,6 +146,9 @@ export default function NeuralNetworksArticle() {
         <a href="https://github.com/karpathy/micrograd">micrograd repository</a>{" "}
         is a compact reference for scalar operations, computation graphs, and
         reverse-mode automatic differentiation.
+      </p>
+      <p>
+        <Link href="/2026">View all my 2026 projects and achievements</Link>
       </p>
     </div>
   );

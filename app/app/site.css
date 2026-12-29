@@ -1386,6 +1386,86 @@
   color: var(--p-muted);
 }
 
+/* The yearly collection uses the existing entry cards and reading layout. */
+.year-highlights,
+.year-collection {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+.year-collection {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: 48px;
+  padding-bottom: 96px;
+}
+.year-highlights .entry-card-image,
+.year-collection .entry-card-image {
+  aspect-ratio: 1;
+}
+.year-article-image {
+  display: block;
+  margin-block: 32px;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+}
+.year-article-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  transition: transform 180ms ease;
+}
+.year-article-image:hover img {
+  transform: scale(1.02);
+}
+.learning-article-section {
+  margin-block: 44px;
+}
+.learning-article-section h2 {
+  margin: 0 0 18px;
+  font-size: 22px;
+  line-height: 1.4;
+}
+.learning-article-section p {
+  margin: 0 0 22px;
+}
+.learning-article-section pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 20px;
+  background: #0c0d0f;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+}
+.learning-article-section pre code {
+  padding: 0;
+  background: transparent;
+  color: var(--p-ink);
+  font: 13px/1.75 var(--font-mono);
+}
+.year-article-return {
+  margin-top: 48px;
+}
+@media (max-width: 1000px) {
+  .year-highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .year-highlights,
+  .year-collection {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .year-article-image img {
+    transition: none;
+  }
+  .year-article-image:hover img {
+    transform: none;
+  }
+}
+
 /* Contact and directory */
 .site-footer {
   padding: 40px 0 16px;

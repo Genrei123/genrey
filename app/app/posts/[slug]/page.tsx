@@ -5,6 +5,13 @@ import { sanityFetch } from "@/sanity/lib/live";
 import { postPagesSlugs, postQuery } from "@/sanity/lib/queries";
 import { resolveOpenGraphImage } from "@/sanity/lib/utils";
 import EntryDetailView from "@/components/content/EntryDetailView";
+import LearningArticle from "@/components/content/LearningArticle";
+import { localPostSlugs } from "@/lib/posts";
+import {
+  getYear2026Post,
+  year2026Posts,
+  YEAR_2026_HREF,
+} from "@/lib/year-2026";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -21,7 +28,10 @@ export async function generateStaticParams() {
     perspective: "published",
     stega: false,
   });
-  return data;
+  return [
+    ...year2026Posts.map((post) => ({ slug: post.slug })),
+    ...(data || []).filter((post) => !localPostSlugs.has(post.slug)),
+  ];
 }
 
 /**
@@ -33,6 +43,29 @@ export async function generateMetadata(
   parent: ResolvingMetadata,
 ): Promise<Metadata> {
   const params = await props.params;
+  const localPost = getYear2026Post(params.slug);
+  if (localPost) {
+    return {
+      title: localPost.title,
+      description: localPost.excerpt,
+      authors: [{ name: "Genrey O. Cristobal" }],
+      alternates: { canonical: `/posts/${localPost.slug}` },
+      openGraph: {
+        type: "article",
+        title: localPost.title,
+        description: localPost.excerpt,
+        publishedTime: localPost.date,
+        images: [
+          {
+            url: localPost.thumbnail.src,
+            width: 1350,
+            height: localPost.imageHeight,
+            alt: localPost.thumbnail.alt,
+          },
+        ],
+      },
+    };
+  }
   const { data: post } = await sanityFetch({
     query: postQuery,
     params,
@@ -57,6 +90,20 @@ export async function generateMetadata(
 
 export default async function PostPage(props: Props) {
   const params = await props.params;
+  const localPost = getYear2026Post(params.slug);
+  if (localPost) {
+    return (
+      <EntryDetailView
+        title={localPost.title}
+        excerpt={localPost.excerpt}
+        date={localPost.date}
+        backHref={YEAR_2026_HREF}
+        backLabel="2026 collection"
+      >
+        <LearningArticle post={localPost} />
+      </EntryDetailView>
+    );
+  }
   const [{ data: post }] = await Promise.all([
     sanityFetch({ query: postQuery, params }),
   ]);

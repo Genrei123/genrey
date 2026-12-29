@@ -62,6 +62,7 @@ export default function About({
         ))}
       </nav>
       <nav className="profile-work-links" aria-label="Explore my work">
+        <Link href="/2026">2026 projects and achievements</Link>
         <Link href="/projects/story-adaptive-game-engine">
           AI game engine project
         </Link>

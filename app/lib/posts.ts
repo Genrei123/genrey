@@ -1,4 +1,5 @@
 import type { AllPostsQueryResult } from "@/sanity.types";
+import { year2026Posts } from "./year-2026";
 
 export type PostSummary = Pick<
   AllPostsQueryResult[number],
@@ -8,8 +9,8 @@ export type PostSummary = Pick<
   thumbnail?: { src: string; alt: string };
 };
 
-// This learning journal lives in the repository with the owner's graph assets.
-// The other blog entries continue to come from Sanity.
+// Learning journals live with the owner's source assets. Existing CMS posts
+// continue to come from Sanity and are merged without duplicate slugs.
 export const neuralNetworksPost = {
   _id: "local-learning-neural-networks-from-scratch",
   slug: "learning-neural-networks-from-scratch",
@@ -25,9 +26,24 @@ export const neuralNetworksPost = {
 
 export const NEURAL_NETWORKS_POST_HREF = `/posts/${neuralNetworksPost.slug}`;
 
+export const localPosts: PostSummary[] = [...year2026Posts, neuralNetworksPost];
+export const localPostSlugs = new Set(localPosts.map((post) => post.slug));
+
+export const year2026Achievements = [
+  ...year2026Posts.filter((post) => post.kind === "Technical"),
+  {
+    ...neuralNetworksPost,
+    thumbnail: {
+      src: "/images/2026/neural-networks.png",
+      alt: "The original forward-pass graph, Python Value class, and selected nodes from the larger graph viewer.",
+    },
+  },
+  ...year2026Posts.filter((post) => post.kind === "Personal"),
+];
+
 export function withLocalPosts(posts: PostSummary[]): PostSummary[] {
   return [
-    neuralNetworksPost,
-    ...posts.filter((post) => post.slug !== neuralNetworksPost.slug),
+    ...localPosts,
+    ...posts.filter((post) => !localPostSlugs.has(post.slug)),
   ].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 }

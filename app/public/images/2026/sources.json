@@ -1,0 +1,37 @@
+﻿[
+  {
+    "file": "blockchain-iot-firebase.png",
+    "source": "Owner-provided 2026/Facebook/blockchain-iot-firebase.png",
+    "sha256": "88748396075f2b1466bf8d833509e1288e26cfa50b2845eeb4773716c0efad35"
+  },
+  {
+    "file": "bruno-happy.png",
+    "source": "Owner-provided 2026/Facebook/bruno-happy.png",
+    "sha256": "7783b8b6ae3fc9f1e7c3a181249be731943fc68a3d103da6018275c7495c4dbe"
+  },
+  {
+    "file": "docker-compose.png",
+    "source": "Owner-provided 2026/Facebook/docker-compose.png",
+    "sha256": "f1d583262666b80375ae58c95f4d5bf6e3fc00d400c68bcb8380811c121bf9ae"
+  },
+  {
+    "file": "k3s-hpa.png",
+    "source": "Owner-provided 2026/Facebook/k3s-hpa.png",
+    "sha256": "aeb9cc5302d7aef27a161daca5bbba3b8153a4c5e9179f67a36f543f4e41b076"
+  },
+  {
+    "file": "multisite-cms.png",
+    "source": "Owner-provided 2026/Facebook/multisite-cms.png",
+    "sha256": "5970e73dd25cafab0d7deee534fb80b6a502fd1c4770f7ac13c7bcfd79435233"
+  },
+  {
+    "file": "neural-networks.png",
+    "source": "Owner-provided 2026/Facebook/neural-networks.png",
+    "sha256": "35ae28b0758323cb33d9c61824066d1603a395d2098337d5cffe8d0e1551733a"
+  },
+  {
+    "file": "spring-ai-tool-orchestration.png",
+    "source": "Owner-provided 2026/Facebook/spring-ai-tool-orchestration.png",
+    "sha256": "8ccf0833dd0b0a9f4246a646246cd0201058de34f20632ce1224182fdbb474ba"
+  }
+]

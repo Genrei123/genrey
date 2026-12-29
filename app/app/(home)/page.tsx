@@ -6,6 +6,7 @@ import ResumeDetails from "./_sections/experience/ResumeDetails";
 import { AllProject } from "./_sections/projects/AllProject";
 import { AllGallery } from "./_sections/gallery/AllGallery";
 import { AllPosts } from "./_sections/posts/AllPosts";
+import YearInReview from "./_sections/year-in-review/YearInReview";
 import Footer from "@/components/layout/Footer";
 import { sanityFetch } from "@/sanity/lib/live";
 import {
@@ -66,6 +67,7 @@ export default async function Page() {
           testimonies={testimonies}
         />
         <AllProject data={projects || []} tech={tech || []} />
+        <YearInReview />
         <AllGallery data={gallery || []} />
         <AllPosts data={posts || []} />
       </main>

@@ -16,6 +16,7 @@ interface EntryCardProps {
   technicalSummary?: string | null;
   technologies?: string[] | null;
   variant?: "work" | "writing";
+  actionLabel?: string;
 }
 
 export default function EntryCard({
@@ -28,6 +29,7 @@ export default function EntryCard({
   technicalSummary,
   technologies,
   variant = "work",
+  actionLabel,
 }: EntryCardProps) {
   const src =
     thumbnail?.src ||
@@ -72,7 +74,8 @@ export default function EntryCard({
         )}
         <TechnologyList technologies={technologies} />
         <span className="entry-card-link">
-          {variant === "writing" ? "Read post" : "View project"}
+          {actionLabel ||
+            (variant === "writing" ? "Read post" : "View project")}
           <span aria-hidden="true">↗</span>
         </span>
       </div>

@@ -10,6 +10,7 @@ const navigation = [
   { id: "experience", label: "Experience" },
   { id: "certificates", label: "Certifications" },
   { id: "projects", label: "Projects" },
+  { id: "year-2026", label: "2026" },
   { id: "gallery", label: "Gallery" },
   { id: "blog", label: "Blog" },
 ];

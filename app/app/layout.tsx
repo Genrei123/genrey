@@ -38,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
     // ignore
   }
   return {
-    metadataBase,
+    metadataBase: metadataBase || new URL("https://www.genrey.tech"),
     title: {
       template: `%s | ${title}`,
       default: title,
